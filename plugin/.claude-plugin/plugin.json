@@ -1,0 +1,8 @@
+{
+  "name": "hostingvibe",
+  "version": "0.1.0",
+  "description": "Deploy your vibe-coded website or backend with one sentence. Sandboxed hosting, free subdomain, pay only for what you use.",
+  "author": { "name": "HostingVibe" },
+  "homepage": "https://hostingvibe.84-247-181-66.sslip.io",
+  "keywords": ["hosting", "deploy", "mcp", "backend", "static-site"]
+}

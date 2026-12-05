@@ -1,0 +1,17 @@
+{
+  "name": "hostingvibe-mcp",
+  "version": "0.1.0",
+  "description": "HostingVibe MCP server: let Claude Code, Codex, Grok or any MCP agent deploy your app with sandboxed, pay-per-use hosting",
+  "bin": {
+    "hostingvibe-mcp": "plugin/mcp/index.js"
+  },
+  "files": [
+    "plugin/mcp/index.js"
+  ],
+  "keywords": ["mcp", "claude", "claude-code", "codex", "hosting", "deploy", "vibe-coding"],
+  "homepage": "https://hostingvibe.84-247-181-66.sslip.io",
+  "repository": { "type": "git", "url": "https://github.com/paul07iq/hostingvibe.git" },
+  "mcpName": "io.github.paul07iq/hostingvibe",
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hostingvibe": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/index.js"]
+    }
+  }
+}

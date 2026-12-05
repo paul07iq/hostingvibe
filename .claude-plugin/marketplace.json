@@ -1,0 +1,11 @@
+{
+  "name": "hostingvibe",
+  "owner": { "name": "HostingVibe" },
+  "plugins": [
+    {
+      "name": "hostingvibe",
+      "source": "./plugin",
+      "description": "Deploy your vibe-coded website or backend with one sentence. Sandboxed, pay-per-use hosting with a free subdomain and optional custom domains."
+    }
+  ]
+}

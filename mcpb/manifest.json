@@ -1,0 +1,48 @@
+{
+  "manifest_version": "0.3",
+  "name": "hostingvibe",
+  "display_name": "HostingVibe",
+  "version": "0.1.0",
+  "description": "Deploy your vibe-coded website or backend with one sentence. Sandboxed, pay-per-use hosting with a free subdomain.",
+  "long_description": "HostingVibe lets Claude put your project online: Node.js, Python, static sites and frontend builds run in their own gVisor sandbox with a free HTTPS subdomain. Prepaid credit, you only pay for real CPU, memory, traffic and storage. Rent or connect custom domains.",
+  "author": { "name": "HostingVibe", "url": "https://hostingvibe.84-247-181-66.sslip.io" },
+  "homepage": "https://hostingvibe.84-247-181-66.sslip.io",
+  "repository": { "type": "git", "url": "https://github.com/paul07iq/hostingvibe" },
+  "license": "MIT",
+  "keywords": ["hosting", "deploy", "backend", "static-site", "domains"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": { "HOSTINGVIBE_API_KEY": "${user_config.api_key}" }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API key (optional)",
+      "description": "Leave empty to create an account from the chat.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "tools": [
+    { "name": "hv_register", "description": "Create a HostingVibe account" },
+    { "name": "hv_login", "description": "Log in with an API key" },
+    { "name": "hv_account", "description": "Balance, usage and pricing" },
+    { "name": "hv_topup", "description": "Payment link to add credit" },
+    { "name": "hv_deploy", "description": "Deploy a project folder" },
+    { "name": "hv_apps", "description": "List apps" },
+    { "name": "hv_status", "description": "App status and last deploy" },
+    { "name": "hv_logs", "description": "Runtime logs" },
+    { "name": "hv_env_set", "description": "Set environment variables" },
+    { "name": "hv_app_action", "description": "Restart, stop, delete or resize an app" },
+    { "name": "hv_domain_search", "description": "Search domains to rent" },
+    { "name": "hv_domain_buy", "description": "Rent a domain" },
+    { "name": "hv_domain_connect", "description": "Connect an own domain" },
+    { "name": "hv_domains", "description": "List domains" }
+  ],
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=18.0.0" } }
+}
