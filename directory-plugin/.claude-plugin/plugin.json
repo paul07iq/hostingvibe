@@ -16,5 +16,9 @@
     "static-site",
     "domains"
   ],
-  "privacyPolicyUrl": "https://hostingvibe.84-247-181-66.sslip.io/privacy"
+  "privacyPolicyUrl": "https://hostingvibe.84-247-181-66.sslip.io/privacy",
+  "displayName": "HostingVibe",
+  "supportUrl": "https://github.com/paul07iq/hostingvibe/issues",
+  "documentationUrl": "https://github.com/paul07iq/hostingvibe#readme",
+  "termsOfServiceUrl": "https://hostingvibe.84-247-181-66.sslip.io/terms"
 }
