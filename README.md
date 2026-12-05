@@ -38,7 +38,7 @@ codex mcp add hostingvibe -- npx -y github:paul07iq/hostingvibe
 
 ### Claude Desktop
 
-Download [hostingvibe.mcpb](https://github.com/paul07iq/hostingvibe/raw/main/dist/hostingvibe.mcpb) and double-click it (or drag it into Settings > Extensions).
+Download `hostingvibe.mcpb` from the [latest release](https://github.com/paul07iq/hostingvibe/releases/latest) and double-click it (or drag it into Settings > Extensions).
 
 ### Grok CLI, Cursor, Windsurf, VS Code and others
 

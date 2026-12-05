@@ -1,0 +1,87 @@
+name: Release and publish to MCP Registry
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # OIDC login to the MCP Registry
+      contents: write   # create the GitHub release
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "lts/*"
+
+      - name: Build Claude Desktop extension (.mcpb)
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          mkdir -p mcpb/server dist
+          cp plugin/mcp/index.js mcpb/server/index.js
+          npx -y @anthropic-ai/mcpb pack mcpb dist/hostingvibe.mcpb
+          echo "SHA=$(sha256sum dist/hostingvibe.mcpb | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${VERSION}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "HostingVibe $TAG" --notes "Claude Desktop: download hostingvibe.mcpb and double-click it. Claude Code: /plugin marketplace add paul07iq/hostingvibe"
+          gh release upload "$TAG" dist/hostingvibe.mcpb --clobber
+
+      - name: Write server.json
+        run: |
+          cat > server.json <<EOF
+          {
+            "\$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+            "name": "io.github.paul07iq/hostingvibe",
+            "title": "HostingVibe",
+            "description": "Deploy vibe-coded websites and backends to sandboxed, pay-per-use hosting with a free subdomain",
+            "version": "${VERSION}",
+            "websiteUrl": "https://hostingvibe.84-247-181-66.sslip.io",
+            "repository": { "url": "https://github.com/paul07iq/hostingvibe", "source": "github" },
+            "packages": [
+              {
+                "registryType": "mcpb",
+                "identifier": "https://github.com/paul07iq/hostingvibe/releases/download/v${VERSION}/hostingvibe.mcpb",
+                "fileSha256": "${SHA}",
+                "transport": { "type": "stdio" }
+              }
+            ]
+          }
+          EOF
+          cat server.json
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Publish to MCP Registry
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
