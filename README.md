@@ -24,7 +24,18 @@ Website, pricing and terms: https://hostingvibe.84-247-181-66.sslip.io
 /plugin install hostingvibe@hostingvibe
 ```
 
-### Claude Code (MCP only)
+### Remote MCP (no install: claude.ai, Claude Desktop, any client with remote MCP)
+
+Add a custom connector / remote MCP server with this URL and log in once in the browser:
+
+```
+https://hostingvibe.84-247-181-66.sslip.io/mcp
+```
+
+Claude Code: `claude mcp add --transport http hostingvibe https://hostingvibe.84-247-181-66.sslip.io/mcp`.
+The plugin in [`directory-plugin/`](directory-plugin) wraps this remote server.
+
+### Claude Code (local MCP)
 
 ```
 claude mcp add hostingvibe -- npx -y github:paul07iq/hostingvibe
