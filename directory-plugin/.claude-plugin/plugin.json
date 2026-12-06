@@ -1,6 +1,6 @@
 {
   "name": "hostingvibe",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Deploy your vibe-coded website or backend with one sentence. Sandboxed hosting, free HTTPS subdomain, pay only for the CPU, memory and traffic you use.",
   "author": {
     "name": "HostingVibe",
@@ -9,6 +9,12 @@
   "homepage": "https://hostingvibe.84-247-181-66.sslip.io",
   "repository": "https://github.com/paul07iq/hostingvibe",
   "license": "MIT",
-  "keywords": ["hosting", "deploy", "backend", "static-site", "domains"],
+  "keywords": [
+    "hosting",
+    "deploy",
+    "backend",
+    "static-site",
+    "domains"
+  ],
   "privacyPolicyUrl": "https://hostingvibe.84-247-181-66.sslip.io/privacy"
 }
