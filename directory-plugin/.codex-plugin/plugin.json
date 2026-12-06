@@ -1,0 +1,31 @@
+{
+  "name": "hostingvibe",
+  "version": "0.3.0",
+  "description": "Deploy your vibe-coded website or backend with one sentence. Sandboxed hosting, free HTTPS subdomain, pay only for the CPU, memory and traffic you use.",
+  "author": {
+    "name": "HostingVibe",
+    "url": "https://hostingvibe.84-247-181-66.sslip.io"
+  },
+  "homepage": "https://hostingvibe.84-247-181-66.sslip.io",
+  "repository": "https://github.com/paul07iq/hostingvibe",
+  "license": "MIT",
+  "keywords": ["hosting", "deploy", "backend", "static-site", "domains"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "HostingVibe",
+    "shortDescription": "Deploy apps with one sentence",
+    "longDescription": "HostingVibe puts the project you are working on online: websites, APIs, bots and full-stack apps (Node.js, Python, static). Every app runs in its own gVisor sandbox with a free HTTPS subdomain and a persistent /data folder. Prepaid credit, billed only for the CPU, memory, traffic and storage you use. You can also rent a domain or connect your own.",
+    "developerName": "HostingVibe",
+    "category": "Developer Tools",
+    "capabilities": ["Deploy websites and backends", "Show logs and status", "Manage environment variables", "Rent and connect domains", "Add prepaid credit"],
+    "websiteURL": "https://hostingvibe.84-247-181-66.sslip.io",
+    "supportURL": "https://github.com/paul07iq/hostingvibe/issues",
+    "privacyPolicyURL": "https://hostingvibe.84-247-181-66.sslip.io/privacy",
+    "termsOfServiceURL": "https://hostingvibe.84-247-181-66.sslip.io/terms",
+    "defaultPrompt": ["Put this project online with HostingVibe.", "Show the logs of my HostingVibe app."],
+    "brandColor": "#7C5CFF",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

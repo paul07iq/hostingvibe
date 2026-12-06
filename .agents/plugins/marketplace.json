@@ -1,0 +1,12 @@
+{
+  "name": "hostingvibe",
+  "interface": { "displayName": "HostingVibe" },
+  "plugins": [
+    {
+      "name": "hostingvibe",
+      "source": { "source": "local", "path": "./directory-plugin" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

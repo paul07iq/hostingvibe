@@ -41,19 +41,46 @@ The plugin in [`directory-plugin/`](directory-plugin) wraps this remote server.
 claude mcp add hostingvibe -- npx -y github:paul07iq/hostingvibe
 ```
 
-### Codex CLI
+### Codex (CLI, app and IDE extension)
+
+Plugin with the deploy skill (recommended):
 
 ```
-codex mcp add hostingvibe -- npx -y github:paul07iq/hostingvibe
+codex plugin marketplace add paul07iq/hostingvibe
+codex plugin add hostingvibe@hostingvibe
+codex mcp login hostingvibe
+```
+
+Or just the remote MCP server:
+
+```
+codex mcp add hostingvibe --url https://hostingvibe.84-247-181-66.sslip.io/mcp
+codex mcp login hostingvibe
+```
+
+### Cursor
+
+[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=hostingvibe&config=eyJ1cmwiOiJodHRwczovL2hvc3Rpbmd2aWJlLjg0LTI0Ny0xODEtNjYuc3NsaXAuaW8vbWNwIn0=)
+(or Settings > MCP > Add: URL `https://hostingvibe.84-247-181-66.sslip.io/mcp`)
+
+### VS Code (Copilot agent mode)
+
+[Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=hostingvibe&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fhostingvibe.84-247-181-66.sslip.io%2Fmcp%22%7D)
+
+### Gemini CLI
+
+```
+gemini mcp add --transport http hostingvibe https://hostingvibe.84-247-181-66.sslip.io/mcp
 ```
 
 ### Claude Desktop
 
 Download `hostingvibe.mcpb` from the [latest release](https://github.com/paul07iq/hostingvibe/releases/latest) and double-click it (or drag it into Settings > Extensions).
 
-### Grok CLI, Cursor, Windsurf, VS Code and others
+### Grok CLI, Windsurf, Zed and others
 
-Add an MCP server (stdio):
+Clients with remote MCP support: add the URL `https://hostingvibe.84-247-181-66.sslip.io/mcp`.
+Otherwise add the local MCP server (stdio):
 
 ```json
 {
