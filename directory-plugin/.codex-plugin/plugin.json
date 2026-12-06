@@ -1,6 +1,6 @@
 {
   "name": "hostingvibe",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Deploy your vibe-coded website or backend with one sentence. Sandboxed hosting, free HTTPS subdomain, pay only for the CPU, memory and traffic you use.",
   "author": {
     "name": "HostingVibe",
@@ -25,7 +25,7 @@
     "termsOfServiceURL": "https://hostingvibe.84-247-181-66.sslip.io/terms",
     "defaultPrompt": ["Put this project online with HostingVibe.", "Show the logs of my HostingVibe app."],
     "brandColor": "#7C5CFF",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png"
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
   }
 }
