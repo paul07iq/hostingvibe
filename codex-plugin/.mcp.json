@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hostingvibe": {
+      "type": "http",
+      "url": "https://hostingvibe.84-247-181-66.sslip.io/mcp"
+    }
+  }
+}

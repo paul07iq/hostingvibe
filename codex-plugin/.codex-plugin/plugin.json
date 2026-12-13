@@ -1,6 +1,6 @@
 {
   "name": "hostingvibe",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Deploy your vibe-coded website or backend with one sentence. Sandboxed hosting, free HTTPS subdomain, pay only for the CPU, memory and traffic you use.",
   "author": {
     "name": "HostingVibe",
