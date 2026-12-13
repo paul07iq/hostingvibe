@@ -26,7 +26,7 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p mcpb/server dist
-          cp plugin/mcp/index.js mcpb/server/index.js
+          cp local-mcp/index.js mcpb/server/index.js
           npx -y @anthropic-ai/mcpb pack mcpb dist/hostingvibe.mcpb
           echo "SHA=$(sha256sum dist/hostingvibe.mcpb | cut -d' ' -f1)" >> "$GITHUB_ENV"
 
