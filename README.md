@@ -101,7 +101,7 @@ Just talk to your agent:
 The agent creates your account (you pick a username), gives you a payment link to top up credit (min. 5 EUR)
 and deploys. Your app gets `https://<app>-<username>.84-247-181-66.sslip.io`.
 
-Tools: `hv_register`, `hv_login`, `hv_account`, `hv_topup`, `hv_deploy`, `hv_apps`, `hv_status`, `hv_logs`,
+Tools (local plugin): `hv_register`, `hv_login`, `hv_account`, `hv_topup`, `hv_deploy`, `hv_apps`, `hv_status`, `hv_logs`,
 `hv_env_set`, `hv_app_action`, `hv_domain_search`, `hv_domain_buy`, `hv_domain_connect`, `hv_domains`.
 
 ### Project requirements
