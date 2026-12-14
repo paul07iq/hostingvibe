@@ -1,6 +1,6 @@
 {
   "name": "hostingvibe",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "description": "Deploy your vibe-coded website or backend with one sentence. Sandboxed hosting, free HTTPS subdomain, pay only for the CPU, memory and traffic you use.",
   "author": {
     "name": "HostingVibe",
@@ -39,6 +39,8 @@
       "Put this project online with HostingVibe.",
       "Show the logs of my HostingVibe app."
     ],
-    "brandColor": "#7C5CFF"
+    "brandColor": "#7C5CFF",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/composer-icon.png"
   }
 }
